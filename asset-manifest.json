@@ -1,0 +1,33 @@
+{
+  "files": {
+    "main.css": "/HW-39-react/static/css/main.cad48586.css",
+    "main.js": "/HW-39-react/static/js/main.12eaf676.js",
+    "static/css/674.cffd4121.chunk.css": "/HW-39-react/static/css/674.cffd4121.chunk.css",
+    "static/js/674.42bb9964.chunk.js": "/HW-39-react/static/js/674.42bb9964.chunk.js",
+    "static/css/518.918f7c67.chunk.css": "/HW-39-react/static/css/518.918f7c67.chunk.css",
+    "static/js/518.127b4fb4.chunk.js": "/HW-39-react/static/js/518.127b4fb4.chunk.js",
+    "static/css/539.82bbaa65.chunk.css": "/HW-39-react/static/css/539.82bbaa65.chunk.css",
+    "static/js/539.b102aba7.chunk.js": "/HW-39-react/static/js/539.b102aba7.chunk.js",
+    "static/css/526.a0b65acf.chunk.css": "/HW-39-react/static/css/526.a0b65acf.chunk.css",
+    "static/js/526.e303e32b.chunk.js": "/HW-39-react/static/js/526.e303e32b.chunk.js",
+    "static/css/154.c35620b5.chunk.css": "/HW-39-react/static/css/154.c35620b5.chunk.css",
+    "static/js/154.cd532c9b.chunk.js": "/HW-39-react/static/js/154.cd532c9b.chunk.js",
+    "index.html": "/HW-39-react/index.html",
+    "main.cad48586.css.map": "/HW-39-react/static/css/main.cad48586.css.map",
+    "main.12eaf676.js.map": "/HW-39-react/static/js/main.12eaf676.js.map",
+    "674.cffd4121.chunk.css.map": "/HW-39-react/static/css/674.cffd4121.chunk.css.map",
+    "674.42bb9964.chunk.js.map": "/HW-39-react/static/js/674.42bb9964.chunk.js.map",
+    "518.918f7c67.chunk.css.map": "/HW-39-react/static/css/518.918f7c67.chunk.css.map",
+    "518.127b4fb4.chunk.js.map": "/HW-39-react/static/js/518.127b4fb4.chunk.js.map",
+    "539.82bbaa65.chunk.css.map": "/HW-39-react/static/css/539.82bbaa65.chunk.css.map",
+    "539.b102aba7.chunk.js.map": "/HW-39-react/static/js/539.b102aba7.chunk.js.map",
+    "526.a0b65acf.chunk.css.map": "/HW-39-react/static/css/526.a0b65acf.chunk.css.map",
+    "526.e303e32b.chunk.js.map": "/HW-39-react/static/js/526.e303e32b.chunk.js.map",
+    "154.c35620b5.chunk.css.map": "/HW-39-react/static/css/154.c35620b5.chunk.css.map",
+    "154.cd532c9b.chunk.js.map": "/HW-39-react/static/js/154.cd532c9b.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.cad48586.css",
+    "static/js/main.12eaf676.js"
+  ]
+}
