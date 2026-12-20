@@ -1,16 +1,15 @@
 import { createSelector } from '@reduxjs/toolkit';
+import { selectFilter } from '../filter/selectors';
 import { contactsAdapter } from './contactsSlice';
 
 export const {
   selectAll: selectContacts,
   selectById: selectContactById,
-  selectIds: selectContactIds,
   selectTotal: selectContactsTotal,
 } = contactsAdapter.getSelectors(state => state.contacts);
 
-export const selectIsLoading = state => state.contacts.isLoading;
-export const selectError = state => state.contacts.error;
-export const selectFilter = state => state.filter;
+export const selectContactsIsLoading = state => state.contacts.isLoading;
+export const selectContactsError = state => state.contacts.error;
 
 export const selectVisibleContacts = createSelector(
   [selectContacts, selectFilter],
@@ -18,8 +17,10 @@ export const selectVisibleContacts = createSelector(
     const normalizedFilter = filter.trim().toLocaleLowerCase();
     if (!normalizedFilter) return contacts;
 
-    return contacts.filter(contact =>
-      contact.name.toLocaleLowerCase().includes(normalizedFilter)
+    return contacts.filter(
+      contact =>
+        contact.name.toLocaleLowerCase().includes(normalizedFilter) ||
+        contact.number.includes(normalizedFilter)
     );
   }
 );

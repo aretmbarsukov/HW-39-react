@@ -1,19 +1,20 @@
 .list {
-  margin: 16px 0 0;
-  padding-left: 20px;
+  margin: 8px 0 0;
+  padding: 0;
   list-style: none;
 }
 
 .empty {
-  padding: 24px 0;
+  padding: 40px 16px;
   text-align: center;
 }
 
 .emptyTitle {
-  margin: 0 0 5px;
+  margin-bottom: 4px;
+  font-weight: 600;
 }
 
 .emptyText {
-  margin: 0;
-  color: #666;
+  color: var(--color-muted);
+  font-size: 14px;
 }

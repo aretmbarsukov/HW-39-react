@@ -1,4 +1,5 @@
 import { createEntityAdapter, createSlice, isAnyOf } from '@reduxjs/toolkit';
+import { logOut } from '../auth/operations';
 import { addContact, deleteContact, fetchContacts } from './operations';
 
 // Normalized storage: { ids: [...], entities: { [id]: contact } }, ids sorted by name.
@@ -6,19 +7,21 @@ export const contactsAdapter = createEntityAdapter({
   sortComparer: (a, b) => a.name.localeCompare(b.name, 'uk'),
 });
 
+const createInitialState = () =>
+  contactsAdapter.getInitialState({ isLoading: false, error: null });
+
 const operations = [fetchContacts, addContact, deleteContact];
 
 const contactsSlice = createSlice({
   name: 'contacts',
-  initialState: contactsAdapter.getInitialState({
-    isLoading: false,
-    error: null,
-  }),
+  initialState: createInitialState,
   extraReducers: builder => {
     builder
       .addCase(fetchContacts.fulfilled, contactsAdapter.setAll)
       .addCase(addContact.fulfilled, contactsAdapter.addOne)
       .addCase(deleteContact.fulfilled, contactsAdapter.removeOne)
+      // A private collection must not leak to the next user of this browser.
+      .addCase(logOut.fulfilled, createInitialState)
       .addMatcher(isAnyOf(...operations.map(op => op.pending)), state => {
         state.isLoading = true;
         state.error = null;

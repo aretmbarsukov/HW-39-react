@@ -1,0 +1,36 @@
+.page {
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  width: min(100%, 420px);
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  box-shadow: var(--shadow);
+}
+
+.title {
+  margin-bottom: 6px;
+  font-size: 26px;
+}
+
+.subtitle {
+  margin-bottom: 24px;
+  color: var(--color-muted);
+}
+
+.switch {
+  margin-top: 20px;
+  color: var(--color-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 20px;
+  }
+}

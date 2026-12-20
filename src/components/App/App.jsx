@@ -1,55 +1,63 @@
-import { useEffect } from 'react';
+import { lazy, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { ContactForm } from '../ContactForm/ContactForm';
-import { ContactList } from '../ContactList/ContactList';
-import { Filter } from '../Filter/Filter';
-import { fetchContacts } from '../../redux/operations';
-import {
-  selectError,
-  selectIsLoading,
-  selectVisibleContacts,
-} from '../../redux/selectors';
-import styles from './App.module.css';
+import { Route, Routes } from 'react-router-dom';
+import { refreshUser } from '../../redux/auth/operations';
+import { selectIsRefreshing } from '../../redux/auth/selectors';
+import { Layout } from '../Layout/Layout';
+import { Loader } from '../Loader/Loader';
+import { PrivateRoute } from '../PrivateRoute/PrivateRoute';
+import { RestrictedRoute } from '../RestrictedRoute/RestrictedRoute';
+
+const HomePage = lazy(() => import('../../pages/HomePage/HomePage'));
+const RegisterPage = lazy(
+  () => import('../../pages/RegisterPage/RegisterPage')
+);
+const LoginPage = lazy(() => import('../../pages/LoginPage/LoginPage'));
+const ContactsPage = lazy(
+  () => import('../../pages/ContactsPage/ContactsPage')
+);
+const NotFoundPage = lazy(
+  () => import('../../pages/NotFoundPage/NotFoundPage')
+);
 
 export const App = () => {
   const dispatch = useDispatch();
-  const contacts = useSelector(selectVisibleContacts);
-  const isLoading = useSelector(selectIsLoading);
-  const error = useSelector(selectError);
+  const isRefreshing = useSelector(selectIsRefreshing);
 
   useEffect(() => {
-    dispatch(fetchContacts());
+    dispatch(refreshUser());
   }, [dispatch]);
 
+  // Wait for the stored session, or private routes would bounce to /login.
+  if (isRefreshing) return <Loader fullScreen label="Відновлюємо сесію…" />;
+
   return (
-    <main className={styles.page}>
-      <h1>Книга контактів</h1>
-      <section className={styles.section}>
-        <h2>Додати контакт</h2>
-        <ContactForm />
-      </section>
-      <section className={styles.section}>
-        <h2>Контакти</h2>
-        <Filter />
-        {isLoading && (
-          <p className={styles.status} role="status">
-            Завантаження…
-          </p>
-        )}
-        {error && (
-          <div className={styles.error} role="alert">
-            <span>{error}</span>
-            <button
-              disabled={isLoading}
-              onClick={() => dispatch(fetchContacts())}
-              type="button"
-            >
-              Спробувати ще
-            </button>
-          </div>
-        )}
-        <ContactList contacts={contacts} />
-      </section>
-    </main>
+    <Routes>
+      <Route element={<Layout />} path="/">
+        <Route element={<HomePage />} index />
+        <Route
+          element={
+            <RestrictedRoute
+              component={<RegisterPage />}
+              redirectTo="/contacts"
+            />
+          }
+          path="register"
+        />
+        <Route
+          element={
+            <RestrictedRoute component={<LoginPage />} redirectTo="/contacts" />
+          }
+          path="login"
+        />
+        <Route
+          element={
+            <PrivateRoute component={<ContactsPage />} redirectTo="/login" />
+          }
+          path="contacts"
+        />
+        <Route element={<NotFoundPage />} path="*" />
+      </Route>
+    </Routes>
   );
 };

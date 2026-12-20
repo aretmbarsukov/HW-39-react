@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { selectFilter } from '../../redux/selectors';
-import { changeFilter } from '../../redux/filterSlice';
+import { changeFilter } from '../../redux/filter/filterSlice';
+import { selectFilter } from '../../redux/filter/selectors';
 import styles from './Filter.module.css';
 
 export const Filter = () => {
@@ -9,11 +9,11 @@ export const Filter = () => {
 
   return (
     <label className={styles.filter}>
+      <span className="visuallyHidden">Пошук контактів</span>
       <input
-        aria-label="Пошук контактів за ім'ям"
-        className={styles.input}
+        className="input"
         onChange={event => dispatch(changeFilter(event.target.value))}
-        placeholder="Пошук контактів"
+        placeholder="Пошук за ім'ям або номером"
         type="search"
         value={filter}
       />
